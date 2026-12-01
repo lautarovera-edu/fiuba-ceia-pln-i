@@ -17,7 +17,21 @@ dependencies = [
     "plotly",
     # Provee tensorflow.keras.preprocessing.text.text_to_word_sequence; and-cuda trae las librerías CUDA para usar la GPU
     "tensorflow[and-cuda]",
+    # Desafío 4: gdown baja GloVe de Google Drive; sacrebleu calcula BLEU; torch para la versión PyTorch del traductor
+    "gdown>=6.5.2",
+    "sacrebleu>=2.6.0",
+    "torch>=2.11.0",
 ]
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+# Builds CUDA 12.8 de PyTorch (necesarios para la RTX 5080, sm_120).
+# explicit = true: solo los paquetes listados en [tool.uv.sources] salen de este índice
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

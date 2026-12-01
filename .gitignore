@@ -1,2 +1,8 @@
 **.ipynb_checkpoints
 .venv/
+# Datos, caches y logs generados por los desafíos
+Desafíos/training_logs/
+Desafíos/spa-eng*/
+Desafíos/*.zip
+Desafíos/*.pkl
+Desafíos/*.npz
